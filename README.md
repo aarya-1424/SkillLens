@@ -32,7 +32,8 @@ cannot afford a coach or an academy, but still want to know if they are doing it
   <a href="#what-it-can-do">Capabilities</a> ·
   <a href="#how-it-is-built">Architecture</a> ·
   <a href="#privacy-and-safety">Privacy</a> ·
-  <a href="#run-it-yourself">Run it</a>
+  <a href="#run-it-yourself">Run it</a> ·
+  <a href="docs/LEARNING-GUIDE.md">Learning guide</a>
 </p>
 
 ---
@@ -170,7 +171,7 @@ Every movement is measured in **six layers**, so the report covers more than joi
 
 | Layer | What it measures | Example |
 |---|---|---|
-| 1 | Joint angles | Elbow bend in the loaded position |
+| 1 | Joint angles | Elbow bend before the swing |
 | 2 | Body parts against vertical | Trunk lean at release |
 | 3 | Distances and positions | Knee over toe in a squat |
 | 4 | Left-right balance | One leg doing more work than the other |
@@ -178,8 +179,11 @@ Every movement is measured in **six layers**, so the report covers more than joi
 | 6 | Power and speed | Racket-arm speed at contact |
 
 Each check has a target range and three coaching lines: what to say when it is too low, too high, or just right.
-So a player never sees a bare "142°". They see *"Needs about 10° less, a little: your arm is too straight behind you,
-so there is no whip left to release."*
+So a player never sees a bare "142°". They see *"Small change needed: 10° away from the target. Your arm is too
+straight behind you before you swing, so the swing is slow. Bend your elbow more before you swing."*
+
+Every word is written for a young player, or someone reading English as a second language: short sentences,
+everyday words, no coaching slang.
 
 The scoring is deterministic: the same video always gives the same score, so a change in score means a real change in
 technique. The AI is only used for the optional written summary and for Ask Coach. Scores, risk, drills and plans
@@ -213,6 +217,15 @@ work without it.
 - **AI is fenced in.** Ask Coach answers only from SkillLens's own library and says so plainly when the library does not cover a question. Your name, email and exact age are never sent to the AI.
 
 Full details are in the Terms of Service and Privacy Policy inside the app.
+
+---
+
+## Learn How It Works
+
+[**The Complete Learning Guide**](docs/LEARNING-GUIDE.md) walks through every phase of the build:
+the measurement model, body tracking, the scoring engine, the database, sign-in, the AI layer,
+deployment — what was built, why it was built that way, the decisions and the trade-offs behind
+each one, and the bugs that shaped them.
 
 ---
 
@@ -256,6 +269,8 @@ cd frontend && npm test && npm run build
 - ✅ 57 drills, weekly plans, coach teams and drill assignments
 - ✅ Setup questionnaire, Terms and Privacy Policy, privacy centre
 - ✅ Take the tour: a full example account with no sign-in
+- ✅ Plain-English rewrite of every check, drill and label
+- ✅ Open to anyone: Google sign-in published, no invite needed
 - ⏳ Accuracy check against real recorded clips
 - ⏳ Target ranges signed off by a qualified coach
 - ⏳ Parent confirmation emails (coming soon)
